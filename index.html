@@ -1,0 +1,19 @@
+
+<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iskra</title><style>
+body{font-family:Arial;background:linear-gradient(135deg,#5b2,#824,#36c);display:flex;justify-content:center;align-items:center;height:100vh;color:#fff}
+.wrap{text-align:center;max-width:700px}.card{background:#ffffff22;border-radius:20px;padding:30px;min-height:180px;font-size:1.4em;backdrop-filter:blur(10px)}
+button{padding:14px 26px;border:none;border-radius:12px;font-size:18px;margin-top:20px;cursor:pointer}
+</style></head><body><div class="wrap"><h1>🔥 Iskra</h1><div class="card" id="c">Kliknij „Losuj kartę”.</div><button onclick="draw()">Losuj kartę</button></div>
+<script>
+const cards=[];
+for(let i=1;i<=100;i++)cards.push("Pytanie #"+i+": Jaki jest Twój najbardziej niezapomniany moment z randki?");
+for(let i=1;i<=100;i++)cards.push("Wyzwanie #"+i+": Powiedz wybranej osobie szczery komplement.");
+let deck=[...cards];
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+shuffle(deck);
+function draw(){
+ if(deck.length===0){deck=[...cards];shuffle(deck);alert("Talia została przetasowana.");}
+ document.getElementById("c").textContent=deck.pop();
+}
+</script></body></html>
